@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<DataType Name="ZephyrSafeIO_wt32_eth01" Comment="ZephyrSafeIO_wt32_eth01">
+	<Identification Standard="61499-2" Description="ZephyrSafeIO_wt32_eth01">
+	</Identification>
+	<VersionInfo Version="1.0" Author="generate_zephyr_io.py" Date="2026-12-13">
+	</VersionInfo>
+	<CompilerInfo packageName="eclipse4diac::io::zephyr">
+	</CompilerInfo>
+	<StructuredType>
+		<VarDeclaration Name="LED0_SAFE" Type="BOOL" InitialValue="FALSE"/>
+		<VarDeclaration Name="LED0_SAFE_EN" Type="BOOL" InitialValue="TRUE"/>
+		<VarDeclaration Name="PWM_SAFE" Type="UDINT" InitialValue="0"/>
+		<VarDeclaration Name="PWM_SAFE_EN" Type="BOOL" InitialValue="TRUE"/>
+	</StructuredType>
+</DataType>
