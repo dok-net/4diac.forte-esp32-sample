@@ -6,7 +6,9 @@ cmake_minimum_required(VERSION 4.5)
 find_package(Zephyr REQUIRED HINTS $ENV{ZEPHYR_BASE})
 project(forte_zephyr_app LANGUAGES C CXX)
 
-target_sources(app PRIVATE src/main.cpp)
+file(GLOB_RECURSE EXPORTED_FB_SOURCES CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/exported/*.cpp")
+target_sources(app PRIVATE src/main.cpp ${EXPORTED_FB_SOURCES})
+target_include_directories(app PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/exported")
 
 if(CONFIG_BOARD_TEENSY41)
   target_sources(app PRIVATE boards/teensy41_reboot.c)
@@ -113,6 +115,7 @@ ExternalProject_Add(forte_external
         -DFORTE_MODULE_CONVERT=OFF
         -DFORTE_MODULE_IEC61131=ON
         -DFORTE_MODULE_ZEPHYR=ON
+        -DFORTE_MODULE_WDT=ON
         -DFORTE_ZEPHYR_BASE=${ZEPHYR_BASE}
         -DFORTE_ZEPHYR_EDT_PICKLE=${CMAKE_BINARY_DIR}/zephyr/edt.pickle
         -DFORTE_ZEPHYR_BOARD=${BOARD}

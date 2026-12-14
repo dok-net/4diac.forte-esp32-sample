@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<FBType Name="ZephyrWDT" Comment="Zephyr RTOS Hardware Watchdog Timer (singleton, Stop/Kill-safe)">
+<FBType Name="Watchdog" Comment="Zephyr RTOS Hardware Watchdog Timer (singleton, Stop/Kill-safe)">
 	<Identification Standard="61499-2" Description="Zephyr RTOS Hardware Watchdog Timer using devicetree alias watchdog0 (fallback: zephyr,watchdog, wdt0, wdog1). Supports gapless ownership handover when a new ZephyrWDT instance initializes (marking the prior instance Preempted) and automatically disarms or bridges write-once watchdogs (e.g., i.MX RT1062 WDOG1) on resource Stop, Kill, or redeployment.">
 	</Identification>
 	<VersionInfo Version="1.0" Author="Dirk O. Kaar" Date="2026-11-27">
 	</VersionInfo>
-	<CompilerInfo packageName="eclipse4diac::io::zephyr">
+	<CompilerInfo packageName="eclipse4diac::io">
 	</CompilerInfo>
 	<InterfaceList>
 		<EventInputs>

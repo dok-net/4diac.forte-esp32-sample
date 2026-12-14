@@ -2,7 +2,7 @@
 <FBType Name="ZephyrSafeIO_wt32_eth01" Comment="ZephyrSafeIO_wt32_eth01">
 	<Identification Standard="61499-2" Description="ZephyrSafeIO_wt32_eth01">
 	</Identification>
-	<VersionInfo Version="1.0" Author="generate_zephyr_io.py" Date="2026-12-13">
+	<VersionInfo Version="1.0" Author="generate_zephyr_io.py" Date="2026-12-16">
 	</VersionInfo>
 	<CompilerInfo packageName="eclipse4diac::io::zephyr">
 	</CompilerInfo>
@@ -27,7 +27,7 @@
 			<VarDeclaration Name="PWM_SAFE_EN" Type="BOOL" InitialValue="TRUE"/>
 		</InputVars>
 		<OutputVars>
-			<VarDeclaration Name="SAFE_CFG" Type="ZephyrSafeIO_wt32_eth01" Comment="Safe State Configuration Struct"/>
+			<VarDeclaration Name="SAFE_CFG" Type="eclipse4diac::io::zephyr::ZephyrSafeState_wt32_eth01" Comment="Safe State Configuration Struct"/>
 		</OutputVars>
 	</InterfaceList>
 </FBType>

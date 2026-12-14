@@ -1,3 +1,10 @@
+"""Pack a host directory into a LittleFS flash partition image.
+
+Used by CMake as a fallback when mklittlefs is not installed on PATH.
+Geometry (4096B blocks, 16B prog/read, 64B cache, 32B lookahead, 512 cycles)
+matches Zephyr LittleFS flash mount defaults for /lfs1 (storing forte.fboot).
+"""
+
 import os
 import sys
 from littlefs import LittleFS

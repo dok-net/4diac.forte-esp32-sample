@@ -123,3 +123,7 @@ To download a 4diac IDE that matches the development branch of FORTE, you can fi
 `https://eclipse.dev/4diac/`
 
 It is easiest to use if you download the full application archive and run the contained executable.
+
+## Fail-Safe I/O, Watchdog, QDEC & Multi-App Pin Sharing
+- **`ZephyrSafeIO_<BOARD>` & `Watchdog` (`modules/wdt`):** Per-output ISR-safe fail-safe states (`SAFE_CFG`) enforced on `eclipse4diac::io::Watchdog` expiry, with `WDT_DEV_MODE` and `SWAP_TIMEOUT` across `DEV_MGR` redeploys.
+- **QDEC & Multi-App Pin Sharing:** Exposes `qdec0` (`DINT`), runtime `pinctrl` switching, and `STATUS = "Pin conflict: <PortA> vs <OwnerFB>.<PortB>, ..."`.

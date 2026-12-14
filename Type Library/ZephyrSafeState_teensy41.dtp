@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<DataType Name="ZephyrSafeState_teensy41" Comment="ZephyrSafeState_teensy41">
+	<Identification Standard="61499-2" Description="ZephyrSafeState_teensy41">
+	</Identification>
+	<VersionInfo Version="1.0" Author="generate_zephyr_io.py" Date="2026-12-16">
+	</VersionInfo>
+	<CompilerInfo packageName="eclipse4diac::io::zephyr">
+	</CompilerInfo>
+	<StructuredType>
+		<VarDeclaration Name="LED0_SAFE" Type="BOOL" InitialValue="FALSE"/>
+		<VarDeclaration Name="LED0_SAFE_EN" Type="BOOL" InitialValue="TRUE"/>
+		<VarDeclaration Name="D5_SAFE" Type="BOOL" InitialValue="FALSE"/>
+		<VarDeclaration Name="D5_SAFE_EN" Type="BOOL" InitialValue="TRUE"/>
+		<VarDeclaration Name="D0_SAFE" Type="BOOL" InitialValue="FALSE"/>
+		<VarDeclaration Name="D0_SAFE_EN" Type="BOOL" InitialValue="TRUE"/>
+		<VarDeclaration Name="D2_SAFE" Type="BOOL" InitialValue="FALSE"/>
+		<VarDeclaration Name="D2_SAFE_EN" Type="BOOL" InitialValue="TRUE"/>
+		<VarDeclaration Name="D1_SAFE" Type="BOOL" InitialValue="FALSE"/>
+		<VarDeclaration Name="D1_SAFE_EN" Type="BOOL" InitialValue="TRUE"/>
+		<VarDeclaration Name="D12_SAFE" Type="BOOL" InitialValue="FALSE"/>
+		<VarDeclaration Name="D12_SAFE_EN" Type="BOOL" InitialValue="TRUE"/>
+		<VarDeclaration Name="D13_SAFE" Type="BOOL" InitialValue="FALSE"/>
+		<VarDeclaration Name="D13_SAFE_EN" Type="BOOL" InitialValue="TRUE"/>
+		<VarDeclaration Name="D30_SAFE" Type="BOOL" InitialValue="FALSE"/>
+		<VarDeclaration Name="D30_SAFE_EN" Type="BOOL" InitialValue="TRUE"/>
+		<VarDeclaration Name="D31_SAFE" Type="BOOL" InitialValue="FALSE"/>
+		<VarDeclaration Name="D31_SAFE_EN" Type="BOOL" InitialValue="TRUE"/>
+		<VarDeclaration Name="D18_SAFE" Type="BOOL" InitialValue="FALSE"/>
+		<VarDeclaration Name="D18_SAFE_EN" Type="BOOL" InitialValue="TRUE"/>
+		<VarDeclaration Name="DIO9_SAFE" Type="BOOL" InitialValue="FALSE"/>
+		<VarDeclaration Name="DIO9_SAFE_EN" Type="BOOL" InitialValue="TRUE"/>
+		<VarDeclaration Name="D23_SAFE" Type="BOOL" InitialValue="FALSE"/>
+		<VarDeclaration Name="D23_SAFE_EN" Type="BOOL" InitialValue="TRUE"/>
+		<VarDeclaration Name="D22_SAFE" Type="BOOL" InitialValue="FALSE"/>
+		<VarDeclaration Name="D22_SAFE_EN" Type="BOOL" InitialValue="TRUE"/>
+		<VarDeclaration Name="DIO12_SAFE" Type="BOOL" InitialValue="FALSE"/>
+		<VarDeclaration Name="DIO12_SAFE_EN" Type="BOOL" InitialValue="TRUE"/>
+		<VarDeclaration Name="D7_SAFE" Type="BOOL" InitialValue="FALSE"/>
+		<VarDeclaration Name="D7_SAFE_EN" Type="BOOL" InitialValue="TRUE"/>
+		<VarDeclaration Name="D15_SAFE" Type="BOOL" InitialValue="FALSE"/>
+		<VarDeclaration Name="D15_SAFE_EN" Type="BOOL" InitialValue="TRUE"/>
+		<VarDeclaration Name="D14_SAFE" Type="BOOL" InitialValue="FALSE"/>
+		<VarDeclaration Name="D14_SAFE_EN" Type="BOOL" InitialValue="TRUE"/>
+		<VarDeclaration Name="DIO16_SAFE" Type="BOOL" InitialValue="FALSE"/>
+		<VarDeclaration Name="DIO16_SAFE_EN" Type="BOOL" InitialValue="TRUE"/>
+		<VarDeclaration Name="D19_SAFE" Type="BOOL" InitialValue="FALSE"/>
+		<VarDeclaration Name="D19_SAFE_EN" Type="BOOL" InitialValue="TRUE"/>
+		<VarDeclaration Name="D28_SAFE" Type="BOOL" InitialValue="FALSE"/>
+		<VarDeclaration Name="D28_SAFE_EN" Type="BOOL" InitialValue="TRUE"/>
+		<VarDeclaration Name="D29_SAFE" Type="BOOL" InitialValue="FALSE"/>
+		<VarDeclaration Name="D29_SAFE_EN" Type="BOOL" InitialValue="TRUE"/>
+		<VarDeclaration Name="D20_SAFE" Type="BOOL" InitialValue="FALSE"/>
+		<VarDeclaration Name="D20_SAFE_EN" Type="BOOL" InitialValue="TRUE"/>
+		<VarDeclaration Name="D21_SAFE" Type="BOOL" InitialValue="FALSE"/>
+		<VarDeclaration Name="D21_SAFE_EN" Type="BOOL" InitialValue="TRUE"/>
+		<VarDeclaration Name="PWM0_SAFE" Type="UDINT" InitialValue="0"/>
+		<VarDeclaration Name="PWM0_SAFE_EN" Type="BOOL" InitialValue="TRUE"/>
+		<VarDeclaration Name="PWM1_SAFE" Type="UDINT" InitialValue="0"/>
+		<VarDeclaration Name="PWM1_SAFE_EN" Type="BOOL" InitialValue="TRUE"/>
+		<VarDeclaration Name="PWM2_SAFE" Type="UDINT" InitialValue="0"/>
+		<VarDeclaration Name="PWM2_SAFE_EN" Type="BOOL" InitialValue="TRUE"/>
+		<VarDeclaration Name="PWM3_SAFE" Type="UDINT" InitialValue="0"/>
+		<VarDeclaration Name="PWM3_SAFE_EN" Type="BOOL" InitialValue="TRUE"/>
+		<VarDeclaration Name="PWM4_SAFE" Type="UDINT" InitialValue="0"/>
+		<VarDeclaration Name="PWM4_SAFE_EN" Type="BOOL" InitialValue="TRUE"/>
+		<VarDeclaration Name="PWM5_SAFE" Type="UDINT" InitialValue="0"/>
+		<VarDeclaration Name="PWM5_SAFE_EN" Type="BOOL" InitialValue="TRUE"/>
+	</StructuredType>
+</DataType>
