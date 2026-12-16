@@ -2,7 +2,7 @@
 WDT_RES;<Request ID="7" Action="CREATE"><FB Name="WatchdogApp.E_SWITCH" Type="iec61499::events::E_SWITCH" /></Request>
 WDT_RES;<Request ID="8" Action="CREATE"><FB Name="WatchdogApp.CYCLE" Type="iec61499::events::E_CYCLE" /></Request>
 WDT_RES;<Request ID="9" Action="CREATE"><FB Name="WatchdogApp.F_DIVTIME" Type="iec61131::arithmetic::F_DIVTIME" /></Request>
-WDT_RES;<Request ID="10" Action="CREATE"><FB Name="WatchdogApp.ZephyrWDT" Type="eclipse4diac::io::zephyr::ZephyrWDT" /></Request>
+WDT_RES;<Request ID="10" Action="CREATE"><FB Name="WatchdogApp.ZephyrWDT" Type="eclipse4diac::io::Watchdog" /></Request>
 WDT_RES;<Request ID="11" Action="WRITE"><Connection Source="T#500ms" Destination="WatchdogApp.CYCLE.DT" /></Request>
 WDT_RES;<Request ID="12" Action="WRITE"><Connection Source="DINT#4" Destination="WatchdogApp.F_DIVTIME.IN2" /></Request>
 WDT_RES;<Request ID="13" Action="WRITE"><Connection Source="TRUE" Destination="WatchdogApp.ZephyrWDT.QI" /></Request>
