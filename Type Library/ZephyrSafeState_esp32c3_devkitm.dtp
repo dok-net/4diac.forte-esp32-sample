@@ -2,7 +2,7 @@
 <DataType Name="ZephyrSafeState_esp32c3_devkitm" Comment="ZephyrSafeState_esp32c3_devkitm">
 	<Identification Standard="61499-2" Description="ZephyrSafeState_esp32c3_devkitm">
 	</Identification>
-	<VersionInfo Version="1.0" Author="generate_zephyr_io.py" Date="2026-12-17">
+	<VersionInfo Version="1.0" Author="generate_zephyr_io.py" Date="2026-12-18">
 	</VersionInfo>
 	<CompilerInfo packageName="eclipse4diac::io::zephyr">
 	</CompilerInfo>

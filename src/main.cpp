@@ -11,11 +11,14 @@
 #endif
 #include <zephyr/fs/fs.h>
 #include <zephyr/logging/log.h>
+#include <zephyr/logging/log_ctrl.h>
+#include <zephyr/sys/reboot.h>
 
 #include <stdlib.h>
 
 #include "forte/forteinstance.h"
 #include "forte/arch/forte_architecture.h"
+#include "forte/io/mapper/safe_io_handle.h"
 
 LOG_MODULE_REGISTER(forte, LOG_LEVEL_DBG);
 
@@ -203,6 +206,15 @@ static void wifi_event_handler(struct net_mgmt_event_callback *cb,
 	}
 }
 #endif
+
+extern "C" void k_sys_fatal_error_handler(unsigned int reason, const struct arch_esf *esf)
+{
+	ARG_UNUSED(reason);
+	ARG_UNUSED(esf);
+	forte::io::SafeIOHandle::forceAllSafe();
+	LOG_PANIC();
+	sys_reboot(SYS_REBOOT_COLD);
+}
 
 extern "C" int main(void)
 {
