@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<FBType Name="Watchdog" Comment="Zephyr RTOS Hardware Watchdog Timer (singleton, Stop/Kill-safe)">
-	<Identification Standard="61499-2" Description="Zephyr RTOS Hardware Watchdog Timer using devicetree alias watchdog0 (fallback: zephyr,watchdog, wdt0, wdog1). Supports gapless ownership handover when a new ZephyrWDT instance initializes (marking the prior instance Preempted) and automatically disarms or bridges write-once watchdogs (e.g., i.MX RT1062 WDOG1) on resource Stop, Kill, or redeployment.">
+<FBType Name="Watchdog" Comment="Multi-channel Software/Hardware Watchdog Timer (Stop/Kill-safe)">
+	<Identification Standard="61499-2" Description="Cross-platform multi-channel watchdog timer FB (Zephyr task_wdt + hardware WDT, POSIX timer/SIGABRT, and Win32 threadpool timer). Each Watchdog FB instance manages an independent watchdog channel with per-instance timeout window (at least T#50ms) and disarms or bridges deployment swaps safely across resource Stop, Kill, and redeployment.">
 	</Identification>
-	<VersionInfo Version="1.0" Author="Dirk O. Kaar" Date="2026-11-27">
+	<VersionInfo Version="1.0" Author="Dirk O. Kaar" Date="2026-12-18">
 	</VersionInfo>
 	<CompilerInfo packageName="eclipse4diac::io">
 	</CompilerInfo>
@@ -13,7 +13,7 @@
 				<With Var="DT"/>
 				<With Var="PAUSE_IN_DEBUG"/>
 			</Event>
-			<Event Name="REQ" Type="Event" Comment="Feed (Kick) Watchdog Timer">
+			<Event Name="REQ" Type="Event" Comment="Feed (Kick) Watchdog Channel">
 				<With Var="QI"/>
 			</Event>
 		</EventInputs>
@@ -36,8 +36,8 @@
 		</InputVars>
 		<OutputVars>
 			<VarDeclaration Name="QO" Type="BOOL" Comment="Event Output Qualifier"/>
-			<VarDeclaration Name="DT_O" Type="TIME" Comment="Effective hardware watchdog timeout (reflects latched timeout on write-once WDTs)"/>
-			<VarDeclaration Name="STATUS" Type="STRING" Comment="Status text: OK (ms), LOCKED (ms), Preempted, Disabled, or error reason"/>
+			<VarDeclaration Name="DT_O" Type="TIME" Comment="Effective watchdog timeout window"/>
+			<VarDeclaration Name="STATUS" Type="STRING" Comment="Status text: OK (ms), Disabled, or error reason"/>
 		</OutputVars>
 	</InterfaceList>
 </FBType>
