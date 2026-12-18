@@ -1,33 +1,30 @@
 # Session Checkpoint & Hand-Off (`STATUS.md`)
 
-**Last Updated:** 2026-12-18 13:18 CET
+**Last Updated:** 2026-12-18 17:02 CET
 
 ## 1. Active Git State (`lib/org.eclipse.4diac.forte`)
-- **Checked Out:** `zephyr_port_w_memeff` (stacks `zephyr-pr2` + all 4 `perf/*` commits)
+- **Checked Out:** `zephyr_port_w_memeff` (stacks `zephyr-pr1` -> `zephyr-ci` -> `zephyr-pr2` + all 4 `perf/*` commits)
 - **Recent Commits:**
 ```text
-2f0a4dcca (HEAD -> zephyr_port_w_memeff, dok-net/zephyr_port_w_memeff) system: Reuse RESP buffer and shrink RQST buffer in DEV_MGR
-13022b93b core: Store interned StringIds in sorted vector to save heap
-f7053db14 core: Pre-reserve watch response buffer to avoid heap fragmentation
-e5592faf2 system: Wrap monitor response in place to avoid duplicate heap allocation
-b0b12b3ee (dok-net/zephyr-pr2, zephyr-pr2) core & modules/wdt: Generalize SafeIOHandle and multi-channel Watchdog across platforms
-3498bf45a (dok-net/zephyr-pr1, zephyr-pr1) core/arch/zephyr & modules/zephyr: Restore Zephyr RTOS port and add devicetree hardware I/O
+dd9a58677 (HEAD -> zephyr_port_w_memeff, dok-net/zephyr_port_w_memeff) system: Reuse RESP buffer and shrink RQST buffer in DEV_MGR
+038e7a79c core: Store interned StringIds in sorted vector to save heap
+b0a48b666 core: Pre-reserve watch response buffer to avoid heap fragmentation
+a269df7c2 system: Wrap monitor response in place to avoid duplicate heap allocation
+cff5a3a47 (dok-net/zephyr-pr2, zephyr-pr2) core & modules/wdt: Generalize SafeIOHandle and multi-channel Watchdog across platforms
+cab894620 (dok-net/zephyr-ci, zephyr-ci) buildsupport/zephyr: Add Zephyr build harness and nightly CI check
+4c6bea015 (dok-net/zephyr-pr1, zephyr-pr1) core/arch/zephyr & modules/zephyr: Restore Zephyr RTOS port and devicetree I/O
+4a8d9a9fc (origin/develop, develop) Test joins across a thread restart
 ```
-- **Branch Stack (all pushed to `dok-net`):**
-  1. `zephyr-pr1` (`3498bf45a`, upstream PR `#1274`): Zephyr RTOS port + devicetree hardware I/O + `buildsupport/zephyr/` CI harness (`cpp-linter` passed).
-  2. `zephyr-pr2` (`b0b12b3ee`, upstream PR `#1275`): Generalized `SafeIOHandle` + multi-channel `Watchdog` (`cpp-linter` passed).
-  3. `perf/commandparser-inplace-monitor-response` (`8c82324e9`, upstream PR `#1263`): In-place monitor response wrapping.
-  4. `perf/monitoring-reserve-watch-response` (based on `develop`): `CMonitoringHandler::estimateResponseSize()` + `paResponse.reserve()` (`72` B/port).
-  5. `perf/stringid-flat-storage` (based on `develop`): Sorted `std::vector<std::string_view>` in `core/src/stringid.cpp` (~25–30 KB heap saved on 32-bit MCUs).
-  6. `perf/devmgr-shrink-rqst-buffer` (based on `develop`): Reuses `RESP()` buffer across `executeMGMCommand` and resets `RQST()` after sending.
-  7. `zephyr_port_w_memeff`: Stacks `zephyr-pr2` + all 4 `perf/*` commits.
+- **Upstream PRs (`eclipse-4diac/4diac.forte` -> `develop`):**
+  1. **PR `#1274`** (`dok-net:zephyr-pr1`): `core/arch/zephyr` & `modules/zephyr` (FORTE 3.0 `include/` + `src/`, restart-safe `CZephyrThread`, weak `__atomic_*_1` fallbacks, devicetree GPIO/ADC/PWM/LEDStrip/QDEC + `.gitignore`).
+  2. **PR `#1278`** (`dok-net:zephyr-ci`): `buildsupport/zephyr` & CI (`qemu_cortex_m3` build harness + nightly/path-filtered CI check).
+  3. **PR `#1275`** (`dok-net:zephyr-pr2`): `core` & `modules/wdt` (generalized `SafeIOHandle` + cross-platform multi-channel `Watchdog` FB for Zephyr, POSIX, Win32).
+  4. **PR `#1263`** (`dok-net:perf/commandparser-inplace-monitor-response`): In-place monitor response wrapping in `CommandParser`.
+  5. **PR `#1279`** (`dok-net:perf/monitoring-reserve-watch-response`): `CMonitoringHandler::estimateResponseSize()` + `paResponse.reserve(...)`.
+  6. **PR `#1280`** (`dok-net:perf/stringid-flat-storage`): Sorted `std::vector<std::string_view>` + monotonic arena in `core/src/stringid.cpp` (~25–30 KB heap saved).
+  7. **PR `#1281`** (`dok-net:perf/devmgr-shrink-rqst-buffer`): Reuses `RESP()` buffer across `executeMGMCommand()` and resets `RQST()` after `sendResponse()`.
 
 ## 2. Sample Repo State (`4diac.forte-esp32-sample` / `dok-net/4diac.forte-zephyr-sample`)
-- `src/main.cpp`: Fail-safe `k_sys_fatal_error_handler` calling `forte::io::SafeIOHandle::forceAllSafe()`, `LOG_PANIC()`, and `sys_reboot(SYS_REBOOT_COLD)`; `#if defined(CONFIG_NET_DHCPV4)` guards; `k_work` + `k_thread_join` cleanup; cyclic Wi-Fi auto-reconnect.
-- `prj.conf`: `CONFIG_NET_CONNECTION_MANAGER=n` (~5.5 KB static RAM saved) and `CONFIG_REBOOT=y`.
-- `boards/*.overlay` & `*.conf`: `sw0`, `qdec0` (`&pcnt` + `CONFIG_SENSOR=y`), and `CONFIG_HEAP_MEM_POOL_SIZE=65536` (`~133 kB` `libc` heap) on ESP32-C3.
-
-## 3. Next Planned Steps
-1. Review `zephyr-pr1` vs `zephyr-pr2` file split so `PR1` (`#1274`) is 100% feature-complete for Zephyr (including `core/arch/zephyr/README.md` with `k_sys_fatal_error_handler`).
-2. Incorporate new maintainer review comments on `#1274` and `#1275`.
-3. Open clean upstream PRs for `perf/monitoring-reserve-watch-response`, `perf/stringid-flat-storage`, and `perf/devmgr-shrink-rqst-buffer` once ready.
+- Verified building, flashing, and running deployments on ESP32-C3 (`esp32c3_devkitm`, `build-esp32c3`).
+- `src/main.cpp`: Fail-safe `k_sys_fatal_error_handler` calling `forte::io::SafeIOHandle::forceAllSafe()`, `LOG_PANIC()`, and `sys_reboot(SYS_REBOOT_COLD)`.
+- `prj.conf`: `CONFIG_NET_CONNECTION_MANAGER=n` and `CONFIG_REBOOT=y`.
