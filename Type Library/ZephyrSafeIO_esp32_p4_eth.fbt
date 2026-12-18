@@ -2,7 +2,7 @@
 <FBType Name="ZephyrSafeIO_esp32_p4_eth" Comment="ZephyrSafeIO_esp32_p4_eth">
 	<Identification Standard="61499-2" Description="ZephyrSafeIO_esp32_p4_eth">
 	</Identification>
-	<VersionInfo Version="1.0" Author="generate_zephyr_io.py" Date="2026-12-16">
+	<VersionInfo Version="1.0" Author="generate_zephyr_io.py" Date="2026-12-18">
 	</VersionInfo>
 	<CompilerInfo packageName="eclipse4diac::io::zephyr">
 	</CompilerInfo>

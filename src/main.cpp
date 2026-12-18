@@ -23,13 +23,12 @@ LOG_MODULE_REGISTER(forte, LOG_LEVEL_DBG);
 #define K_FP_REGS 0
 #endif // K_FP_REGS
 
+#if defined(CONFIG_NET_DHCPV4)
 #define DHCP_OPTION_NTP (42)
 
 static uint8_t ntp_server[4U];
 static struct net_mgmt_event_callback mgmt_cb;
 static struct net_dhcpv4_option_callback dhcp_cb;
-
-static forte::C4diacFORTEInstance g4diacForteInstance;
 
 static void start_dhcpv4_client(struct net_if *iface, void *user_data)
 {
@@ -39,10 +38,27 @@ static void start_dhcpv4_client(struct net_if *iface, void *user_data)
 		net_if_get_by_iface(iface));
 	net_dhcpv4_start(iface);
 }
+#endif
+
+static forte::C4diacFORTEInstance g4diacForteInstance;
+
+struct forte_thread_ctx {
+	struct k_thread thread;
+	struct k_work cleanup_work;
+	k_thread_stack_t *stack;
+};
+
+static void forte_cleanup_work(struct k_work *work)
+{
+	auto *ctx = CONTAINER_OF(work, struct forte_thread_ctx, cleanup_work);
+	k_thread_join(&ctx->thread, K_FOREVER);
+	k_thread_stack_free(ctx->stack);
+	k_free(ctx);
+}
 
 void forte_fn(void *arg1, void *arg2, void *arg3)
 {
-	ARG_UNUSED(arg1);
+	auto *ctx = static_cast<struct forte_thread_ctx *>(arg1);
 	ARG_UNUSED(arg2);
 	ARG_UNUSED(arg3);
 
@@ -66,25 +82,32 @@ void forte_fn(void *arg1, void *arg2, void *arg3)
 	g4diacForteInstance.awaitDeviceShutdown();
 
 	forte::arch::CForteArchitecture::deinitialize();
+	if (ctx != nullptr) {
+		k_work_submit(&ctx->cleanup_work);
+	}
 }
 
-static void start_forte_thread(void)
+static bool start_forte_thread(void)
 {
 	const size_t stackSize = 4096;
 	k_thread_stack_t *stack = k_thread_stack_alloc(stackSize, 0);
 	if (stack == nullptr) {
 		LOG_ERR("Failed to allocate FORTE thread stack (%zu bytes)", stackSize);
-		return;
+		return false;
 	}
-	auto *thread = static_cast<struct k_thread *>(k_malloc(sizeof(struct k_thread)));
-	if (thread == nullptr) {
-		LOG_ERR("Failed to allocate FORTE k_thread struct");
+	auto *ctx = static_cast<struct forte_thread_ctx *>(k_malloc(sizeof(struct forte_thread_ctx)));
+	if (ctx == nullptr) {
+		LOG_ERR("Failed to allocate FORTE thread context");
 		k_thread_stack_free(stack);
-		return;
+		return false;
 	}
-	k_thread_create(thread, stack, stackSize, forte_fn, nullptr, nullptr, nullptr, 10, K_FP_REGS, K_NO_WAIT);
+	ctx->stack = stack;
+	k_work_init(&ctx->cleanup_work, forte_cleanup_work);
+	k_thread_create(&ctx->thread, stack, stackSize, forte_fn, ctx, nullptr, nullptr, 10, K_FP_REGS, K_NO_WAIT);
+	return true;
 }
 
+#if defined(CONFIG_NET_DHCPV4)
 static void handler(struct net_mgmt_event_callback *cb,
 	uint64_t mgmt_event,
 	struct net_if *iface)
@@ -135,9 +158,59 @@ static void option_handler(struct net_dhcpv4_option_callback *cb,
 		net_addr_ntop(AF_INET, cb->data, buf, sizeof(buf)));
 }
 
+#endif
+
+#if defined(CONFIG_WIFI_CREDENTIALS)
+static struct k_work_delayable wifi_reconnect_work;
+static struct net_mgmt_event_callback wifi_mgmt_cb;
+static bool wifi_connected;
+
+static void wifi_reconnect_handler(struct k_work *work)
+{
+	ARG_UNUSED(work);
+	if (wifi_connected) {
+		return;
+	}
+	struct net_if *wifi_iface = net_if_get_first_wifi();
+	if (wifi_iface != nullptr) {
+		int err = net_mgmt(NET_REQUEST_WIFI_CONNECT_STORED, wifi_iface, nullptr, 0);
+		if (err == -ENOENT) {
+			return;
+		}
+		if (err && err != -EALREADY && err != -EINPROGRESS) {
+			LOG_WRN("Stored Wi-Fi auto-connect request returned %d", err);
+		}
+	}
+	k_work_reschedule(&wifi_reconnect_work, K_SECONDS(10));
+}
+
+static void wifi_event_handler(struct net_mgmt_event_callback *cb,
+	uint64_t mgmt_event, struct net_if *iface)
+{
+	ARG_UNUSED(iface);
+	const auto *status = static_cast<const struct wifi_status *>(cb->info);
+	if (mgmt_event == NET_EVENT_WIFI_CONNECT_RESULT) {
+		if (status != nullptr && status->status == 0) {
+			wifi_connected = true;
+			k_work_cancel_delayable(&wifi_reconnect_work);
+		} else {
+			wifi_connected = false;
+			k_work_reschedule(&wifi_reconnect_work, K_SECONDS(10));
+		}
+	} else if (mgmt_event == NET_EVENT_WIFI_DISCONNECT_RESULT) {
+		wifi_connected = false;
+		k_work_reschedule(&wifi_reconnect_work, K_SECONDS(5));
+	}
+}
+#endif
+
 extern "C" int main(void)
 {
-	start_forte_thread();
+	if (!start_forte_thread()) {
+		return -ENOMEM;
+	}
+
+#if defined(CONFIG_NET_DHCPV4)
 
 	LOG_INF("Run dhcpv4 client");
 
@@ -152,15 +225,14 @@ extern "C" int main(void)
 	net_dhcpv4_add_option_callback(&dhcp_cb);
 
 	net_if_foreach(start_dhcpv4_client, nullptr);
+#endif
 
 #if defined(CONFIG_WIFI_CREDENTIALS)
-	struct net_if *wifi_iface = net_if_get_first_wifi();
-	if (wifi_iface != nullptr) {
-		int err = net_mgmt(NET_REQUEST_WIFI_CONNECT_STORED, wifi_iface, nullptr, 0);
-		if (err && err != -ENOENT) {
-			LOG_WRN("Stored Wi-Fi auto-connect request returned %d", err);
-		}
-	}
+	k_work_init_delayable(&wifi_reconnect_work, wifi_reconnect_handler);
+	net_mgmt_init_event_callback(&wifi_mgmt_cb, wifi_event_handler,
+		NET_EVENT_WIFI_CONNECT_RESULT | NET_EVENT_WIFI_DISCONNECT_RESULT);
+	net_mgmt_add_event_callback(&wifi_mgmt_cb);
+	k_work_schedule(&wifi_reconnect_work, K_NO_WAIT);
 #endif
 
 	return 0;

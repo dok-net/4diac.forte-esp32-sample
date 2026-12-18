@@ -6,6 +6,7 @@
 		led0 = &user_led0;
 		sw0 = &user_button0;
 		pwm0 = &pwm_led0;
+		qdec0 = &pcnt;
 	};
 
 	leds {
@@ -19,8 +20,8 @@
 	buttons {
 		compatible = "gpio-keys";
 		user_button0: button_0 {
-			gpios = <&gpio0 5 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>;
-			label = "User Button0 (GPIO5)";
+			gpios = <&gpio0 0 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>;
+			label = "User Button0 (GPIO0 BOOT)";
 		};
 	};
 
@@ -28,7 +29,7 @@
 		compatible = "pwm-leds";
 		pwm_led0: pwm_led_0 {
 			pwms = <&ledc0 0 PWM_MSEC(20) PWM_POLARITY_NORMAL>;
-			label = "PWM LED0 (GPIO33)";
+			label = "PWM LED0 (GPIO15)";
 		};
 	};
 
@@ -53,9 +54,17 @@
 };
 
 &pinctrl {
+	pcnt0_default: pcnt0_default {
+		group1 {
+			pinmux = <PCNT0_CH0SIG_GPIO4>,
+				 <PCNT0_CH0CTRL_GPIO14>;
+			bias-pull-up;
+		};
+	};
+
 	ledc0_default: ledc0_default {
 		group1 {
-			pinmux = <LEDC_CH0_GPIO33>;
+			pinmux = <LEDC_CH0_GPIO15>;
 			output-enable;
 		};
 	};
@@ -103,6 +112,29 @@
 		storage_partition: partition@3b0000 {
 			label = "storage";
 			reg = <0x003b0000 0x00050000>;
+		};
+	};
+};
+
+&pcnt {
+	pinctrl-0 = <&pcnt0_default>;
+	pinctrl-names = "default";
+	status = "okay";
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	unit0@0 {
+		reg = <0>;
+		#address-cells = <1>;
+		#size-cells = <0>;
+		filter = <100>;
+
+		channelA@0 {
+			reg = <0>;
+			sig-pos-mode = <2>;
+			sig-neg-mode = <1>;
+			ctrl-h-mode = <0>;
+			ctrl-l-mode = <1>;
 		};
 	};
 };

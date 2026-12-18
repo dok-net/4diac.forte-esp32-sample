@@ -2,7 +2,7 @@
 <FBType Name="ZephyrIO_esp32_ethernet_kit" Comment="Auto-generated Zephyr Hardware I/O Configuration (esp32_ethernet_kit)">
 	<Identification Standard="61499-2" Description="Auto-generated Zephyr Hardware I/O Configuration (esp32_ethernet_kit)">
 	</Identification>
-	<VersionInfo Version="1.0" Author="generate_zephyr_io.py" Date="2026-12-15">
+	<VersionInfo Version="1.0" Author="generate_zephyr_io.py" Date="2026-12-17">
 	</VersionInfo>
 	<CompilerInfo packageName="eclipse4diac::io::zephyr">
 	</CompilerInfo>
@@ -14,6 +14,7 @@
 				<With Var="SW0"/>
 				<With Var="ADC_CH_0"/>
 				<With Var="PWM"/>
+				<With Var="QDEC"/>
 				<With Var="UpdateInterval"/>
 				<With Var="SAFE_CFG"/>
 				<With Var="WDT_DEV_MODE"/>
@@ -36,6 +37,7 @@
 			<VarDeclaration Name="SW0" Type="STRING" Comment="Digital Input (User Button0 (GPIO0 BOOT))"/>
 			<VarDeclaration Name="ADC_CH_0" Type="STRING" Comment="Analog Input (adc@3ff48800 ch 0)"/>
 			<VarDeclaration Name="PWM" Type="STRING" Comment="PWM Output (pwm0 -&gt; pwm_led_0)"/>
+			<VarDeclaration Name="QDEC" Type="STRING" Comment="Quadrature Decoder Input (DINT, qdec0 -&gt; pcnt@3ff57000)"/>
 			<VarDeclaration Name="UpdateInterval" Type="TIME" Comment="Poll Interval for Analog Inputs" InitialValue="T#40ms"/>
 			<VarDeclaration Name="SAFE_CFG" Type="eclipse4diac::io::zephyr::ZephyrSafeState_esp32_ethernet_kit" Comment="Safe Output State Configuration"/>
 			<VarDeclaration Name="WDT_DEV_MODE" Type="BOOL" Comment="Disable Watchdog Reset When All Apps Stopped" InitialValue="FALSE"/>

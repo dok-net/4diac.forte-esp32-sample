@@ -6,11 +6,14 @@
 
 #include <zephyr/dt-bindings/adc/adc.h>
 #include <zephyr/dt-bindings/pwm/pwm.h>
+#include <zephyr/dt-bindings/pinctrl/esp32p4-pinctrl.h>
 
 / {
 	aliases {
 		led0 = &user_led0;
+		sw0 = &user_button0;
 		pwm0 = &pwm_led0;
+		qdec0 = &pcnt;
 	};
 
 	leds {
@@ -19,6 +22,15 @@
 		user_led0: led_0 {
 			gpios = <&gpio0 2 GPIO_ACTIVE_HIGH>;
 			label = "User LED0 (GPIO2)";
+		};
+	};
+
+	buttons {
+		compatible = "gpio-keys";
+
+		user_button0: button_0 {
+			gpios = <&gpio1 3 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>;
+			label = "User Button0 (GPIO35 BOOT)";
 		};
 	};
 
@@ -37,6 +49,14 @@
 };
 
 &pinctrl {
+	pcnt0_default: pcnt0_default {
+		group1 {
+			pinmux = <PCNT0_CH0SIG_GPIO4>,
+				 <PCNT0_CH0CTRL_GPIO5>;
+			bias-pull-up;
+		};
+	};
+
 	ledc0_default: ledc0_default {
 		group1 {
 			pinmux = <LEDC_CH0_GPIO3>;
@@ -69,5 +89,28 @@
 		zephyr,reference = "ADC_REF_INTERNAL";
 		zephyr,acquisition-time = <ADC_ACQ_TIME_DEFAULT>;
 		zephyr,resolution = <12>;
+	};
+};
+
+&pcnt {
+	pinctrl-0 = <&pcnt0_default>;
+	pinctrl-names = "default";
+	status = "okay";
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	unit0@0 {
+		reg = <0>;
+		#address-cells = <1>;
+		#size-cells = <0>;
+		filter = <100>;
+
+		channelA@0 {
+			reg = <0>;
+			sig-pos-mode = <2>;
+			sig-neg-mode = <1>;
+			ctrl-h-mode = <0>;
+			ctrl-l-mode = <1>;
+		};
 	};
 };

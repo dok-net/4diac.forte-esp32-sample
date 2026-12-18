@@ -2,7 +2,7 @@
 <FBType Name="ZephyrIO_esp32c3_devkitm" Comment="Auto-generated Zephyr Hardware I/O Configuration (esp32c3_devkitm)">
 	<Identification Standard="61499-2" Description="Auto-generated Zephyr Hardware I/O Configuration (esp32c3_devkitm)">
 	</Identification>
-	<VersionInfo Version="1.0" Author="generate_zephyr_io.py" Date="2026-12-15">
+	<VersionInfo Version="1.0" Author="generate_zephyr_io.py" Date="2026-12-17">
 	</VersionInfo>
 	<CompilerInfo packageName="eclipse4diac::io::zephyr">
 	</CompilerInfo>
@@ -34,7 +34,7 @@
 		<InputVars>
 			<VarDeclaration Name="QI" Type="BOOL" Comment="Event Input Qualifier"/>
 			<VarDeclaration Name="LED0" Type="STRING" Comment="Digital Output (User LED0 (GPIO4))"/>
-			<VarDeclaration Name="SW0" Type="STRING" Comment="Digital Input (User SW1)"/>
+			<VarDeclaration Name="SW0" Type="STRING" Comment="Digital Input (User Button0 (GPIO9 BOOT))"/>
 			<VarDeclaration Name="ADC_CH_0" Type="STRING" Comment="Analog Input (adc@60040000 ch 0)"/>
 			<VarDeclaration Name="PWM" Type="STRING" Comment="PWM Output (pwm0 -&gt; pwm_led_0)"/>
 			<VarDeclaration Name="LED_STRIP" Type="STRING" Comment="RGB LED Strip Output (0x00RRGGBB, led-strip -&gt; ws2812@0)"/>
