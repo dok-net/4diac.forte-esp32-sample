@@ -28,3 +28,6 @@ cab894620 (dok-net/zephyr-ci, zephyr-ci) buildsupport/zephyr: Add Zephyr build h
 - Verified building, flashing, and running deployments on ESP32-C3 (`esp32c3_devkitm`, `build-esp32c3`).
 - `src/main.cpp`: Fail-safe `k_sys_fatal_error_handler` calling `forte::io::SafeIOHandle::forceAllSafe()`, `LOG_PANIC()`, and `sys_reboot(SYS_REBOOT_COLD)`.
 - `prj.conf`: `CONFIG_NET_CONNECTION_MANAGER=n` and `CONFIG_REBOOT=y`.
+
+## 3. Companion 4diac IDE PR (`eclipse-4diac/4diac-ide` -> `develop`)
+- **PR `#3334`** (`dok-net:io-watchdog-and-zephyr-cleanup`): Adds `data/typelibrary/io-3.0.0/typelib/Watchdog.fbt` (`eclipse4diac::io::Watchdog`) and removes superseded static `data/typelibrary/io-3.0.0/typelib/zephyr/{Esp32EthernetKitIO,ZephyrIO}.fbt`.
